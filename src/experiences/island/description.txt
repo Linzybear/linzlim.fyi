@@ -1,5 +1,5 @@
 2026
-The Island That Nobody Talks About (Indie book project)
+The Island That Nobody Talks About
 
 Periods are awkward on many levels. They happen so often, yet we don’t always feel comfortable talking about them... 
 
@@ -7,5 +7,4 @@ Bad periods make things even more awkward. And just when we think we’ve gotten
 
 What if there was a map and logbook to help us communicate our needs? 
 
-Let’s fill in the blanks, add personal notes, and break the silence. 
-Period. 
+/// Work-in-progress indie book project, submitted for funding. Currently editing content and sourcing production.///
