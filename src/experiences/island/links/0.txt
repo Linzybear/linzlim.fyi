@@ -1,1 +1,0 @@
-An island map that doubles as the table of contents, so readers can jump in anywhere and choose their own path.
