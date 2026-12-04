@@ -35,6 +35,16 @@ function generateTitleHTML( title, href ) {
     return `<a ${target} href="${href}">${title}</a>`;
 }
 
+function appendReadMoreLinks( summary, articleHref, hasMoreArticleParagraphs ) {
+    if ( !hasMoreArticleParagraphs ) {
+        return summary;
+    }
+    return summary.replace(
+        '</p>',
+        ` <a class="read-more" href="${articleHref}">Read more</a></p>`
+    );
+}
+
 /**
  * Generates a linked list
  *
@@ -73,11 +83,11 @@ ${ slug.description }
 ${linkList}
 ${imageGallery( true )}`;
         default:
-            return `<div class="experience">
+            return `<div class="experience" data-has-more-article-paragraphs="${ slug.hasMoreArticleParagraphs }">
     <span>${ slug.duration }</span>
     <div>
         <h3>${ generateTitleHTML( slug.title, slug.href ) }</h3>
-        ${ slug.summary }
+        ${ appendReadMoreLinks( slug.summary, slug.articleHref, slug.hasMoreArticleParagraphs ) }
         ${ imageGallery() }
     </div>
 </div>`;
@@ -173,9 +183,11 @@ function makeSlugFromProjectFolder( projectPath, thumbPath, summarize = true ) {
             const meta = fs.readFileSync( `${projectPath}/${file}` ).toString().split('\n');
             slug.duration = meta[0];
             slug.title = meta[1];
+            slug.articleHref = `/projects/${projectFolder}.html`;
             slug.href = meta[2] || `/projects/${projectFolder}.html`;
             const slugText = meta.slice(3);
             const fullDescription = slugText.join("\n");
+            slug.hasMoreArticleParagraphs = fullDescription.trim().split( "\n\n" ).length > 1;
             const slugDescription = slugText.filter((t) => t)[0] || '';
             slug.summaryText = summarize ?
                 slugDescription.trim() : fullDescription;

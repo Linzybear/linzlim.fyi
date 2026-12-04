@@ -185,7 +185,10 @@ a {
     color: var( --color-link );
     text-decoration: none;
 }
-
+a.read-more {
+    font-size: 0.75em;
+    font-weight: bold;
+}
 article a[href^="http"]::after {
     content: '→';
     margin-left: 2px;
